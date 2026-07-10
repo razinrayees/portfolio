@@ -175,6 +175,6 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## Author
 
 **Razin Rayees**
-- Website: [razinrayees.com](https://razinrayees.com)
+- Website: [razin.in](https://razin.in)
 - LinkedIn: [@razinrayees](https://linkedin.com/in/razinrayees)
 - GitHub: [@razinrayees](https://github.com/razinrayees)
