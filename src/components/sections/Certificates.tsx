@@ -24,7 +24,7 @@ export function Certificates() {
               key={i}
               onClick={() => setActive(active === i ? null : i)}
               className={`relative flex items-center justify-center h-8 transition-all duration-300 ${
-                active === i ? 'opacity-100' : 'opacity-70 hover:opacity-100'
+                active === i ? 'opacity-100' : 'opacity-90 hover:opacity-100'
               }`}
             >
               <img
