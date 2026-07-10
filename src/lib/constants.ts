@@ -19,4 +19,4 @@ export const NAVIGATION_ITEMS = [
   { label: 'Contact', href: '#contact' }
 ];
 
-export const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xkggnvwo';
+export const FORMSPREE_ENDPOINT = import.meta.env.VITE_FORMSPREE_ENDPOINT || '';

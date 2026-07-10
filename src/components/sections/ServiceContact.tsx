@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Mail, Linkedin } from 'lucide-react';
 import { Button } from '../ui/Button';
-import { FORMSPREE_ENDPOINT, SITE_CONFIG } from '../../lib/constants';
+import { useSite } from '../../lib/SiteContext';
 
 interface ServiceFormData {
   name: string;
@@ -12,6 +12,10 @@ interface ServiceFormData {
 }
 
 export function ServiceContact() {
+  const { data } = useSite();
+  const { title, heading, highlights } = data.service.contact;
+  const { email, linkedin, formspreeEndpoint } = data.contact;
+
   const [formData, setFormData] = useState<ServiceFormData>({
     name: '',
     email: '',
@@ -21,6 +25,8 @@ export function ServiceContact() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submissionStatus, setSubmissionStatus] = useState('');
+
+  const headingParts = heading.split(/(\{[0-9]+\})/);
 
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
@@ -34,7 +40,6 @@ export function ServiceContact() {
     setIsSubmitting(true);
     setSubmissionStatus('Submitting...');
 
-    // Combine all extra fields into the message
     const fullMessage = `
 Domain Email Setup Request
 
@@ -48,7 +53,7 @@ ${formData.message}
 `;
 
     try {
-      const response = await fetch(FORMSPREE_ENDPOINT, {
+      const response = await fetch(formspreeEndpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -77,12 +82,21 @@ ${formData.message}
     <section id="contact" className="py-32 px-6 bg-black text-white">
       <div className="max-w-3xl mx-auto">
         <h2 className="font-['Be_Vietnam'] font-semibold text-[40px] leading-[100%] tracking-[-0.09em] mb-8">
-          GET STARTED
+          {title}
         </h2>
         <p className="font-['Be_Vietnam'] font-normal text-[40px] leading-[109%] mb-16">
-          Ready to upgrade from <span className="font-bold">@gmail.com</span>?
-          <br />
-          Let's set up your <span className="font-bold">professional email</span>
+          {headingParts.map((part, j) => {
+            const match = part.match(/^\{([0-9]+)\}$/);
+            if (match) {
+              const idx = parseInt(match[1], 10);
+              return (
+                <span key={j} className="font-bold">
+                  {highlights[idx] ?? ''}
+                </span>
+              );
+            }
+            return part;
+          })}
         </p>
 
         <form onSubmit={handleSubmit} className="space-y-8">
@@ -141,14 +155,14 @@ ${formData.message}
           <div className="flex justify-between items-center">
             <div className="flex gap-6">
               <a
-                href={SITE_CONFIG.author.linkedin}
+                href={linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn profile"
               >
                 <Linkedin size={24} />
               </a>
-              <a href={`mailto:${SITE_CONFIG.author.email}`} aria-label="Send email">
+              <a href={`mailto:${email}`} aria-label="Send email">
                 <Mail size={24} />
               </a>
             </div>

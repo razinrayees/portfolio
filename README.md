@@ -1,140 +1,166 @@
 # Razin Rayees Portfolio
 
-A modern, responsive portfolio website built with React, TypeScript, and Tailwind CSS.
+A modern, responsive portfolio website built with React, TypeScript, and Tailwind CSS. All content is editable from a built-in admin panel — no code changes needed. Firebase handles authentication and data storage; GitHub stores uploaded images.
 
-## 🚀 Features
+## Features
 
-- **Modern Design**: Clean, professional interface with smooth animations
-- **Responsive**: Optimized for all device sizes
-- **Performance**: Fast loading with optimized assets
-- **SEO Optimized**: Meta tags and structured data
-- **Contact Form**: Integrated contact form with Formspree
-- **Interactive Design**: Smooth animations and hover effects
-- **Modern UI**: Clean, professional interface
+- Built-in admin panel at `/admin` to edit all content (hero, about, projects, certificates, contact)
+- Firebase Authentication secures the admin panel
+- Firebase Firestore stores all site content in real time
+- GitHub API stores uploaded images via a CDN
+- Modern, responsive design with smooth animations
+- SEO optimized with meta tags and sitemap
+- Contact form via Formspree
 
-## 🛠️ Tech Stack
+## Tech Stack
 
-- **Frontend**: React 18, TypeScript
-- **Styling**: Tailwind CSS
-- **Build Tool**: Vite
-- **Icons**: Lucide React
-- **Deployment**: Netlify
-- **Form Handling**: Formspree
+- React 18, TypeScript, Vite
+- Tailwind CSS
+- Firebase (Authentication + Firestore)
+- GitHub API (image hosting)
+- Netlify (deployment)
 
-## 📦 Installation
+## Quick Start
 
-1. Clone the repository:
+### 1. Fork the repository
+
+Click the **Fork** button at the top right of this repository on GitHub. This creates a copy under your own GitHub account.
+
+### 2. Clone your fork
+
 ```bash
-git clone https://github.com/razinrayees/portfolio.git
+git clone https://github.com/<YOUR_GITHUB_USERNAME>/portfolio.git
 cd portfolio
-```
-
-2. Install dependencies:
-```bash
 npm install
 ```
 
-3. Start the development server:
+### 3. Set up Firebase
+
+1. Go to the [Firebase Console](https://console.firebase.google.com) and create a new project.
+2. In **Project Settings > General > Your apps**, add a Web app (`</>`) and copy the config values (apiKey, authDomain, projectId, etc.).
+3. In **Build > Authentication**, enable **Email/Password** sign-in method.
+4. In **Build > Firestore Database**, create a database.
+5. Under **Authentication > Users**, click **Add User** and enter an email and password. This is the account you'll use to log into the admin panel.
+
+### 4. Set up GitHub (for image uploads)
+
+1. Go to GitHub **Settings > Developer settings > Personal access tokens > Tokens (classic)**.
+2. Click **Generate new token (classic)** and give it the `repo` scope.
+3. Copy the token.
+4. Create a public repository that will store uploaded images (or use an existing one).
+
+### 5. Configure environment variables
+
+Copy the example env file and fill in your values:
+
+```bash
+cp .env.example .env
+```
+
+Edit `.env`:
+
+```env
+# Firebase config (from Firebase Console > Project Settings)
+VITE_FIREBASE_API_KEY=your_firebase_api_key
+VITE_FIREBASE_AUTH_DOMAIN=your_project.firebaseapp.com
+VITE_FIREBASE_PROJECT_ID=your_project_id
+VITE_FIREBASE_STORAGE_BUCKET=your_project.firebasestorage.app
+VITE_FIREBASE_MESSAGING_SENDER_ID=your_sender_id
+VITE_FIREBASE_APP_ID=your_app_id
+VITE_FIREBASE_MEASUREMENT_ID=your_measurement_id
+
+# GitHub config (from GitHub > Settings > Developer settings > Personal access tokens)
+VITE_GITHUB_TOKEN=your_github_token
+VITE_GITHUB_OWNER=your_github_username
+VITE_GITHUB_REPO=your_image_repo_name
+VITE_GITHUB_BRANCH=main
+```
+
+The `.env` file is gitignored and will never be committed. Never share your API keys.
+
+### 6. Run the development server
+
 ```bash
 npm run dev
 ```
 
-4. Open [http://localhost:5173](http://localhost:5173) in your browser.
+Open [http://localhost:5173](http://localhost:5173) to view the site.
 
-## 🏗️ Project Structure
+### 7. Edit your content
 
-```
-config/                 # Configuration files
-├── .firebaserc        # Firebase project configuration
-├── eslint.config.js   # ESLint configuration
-├── firebase.json      # Firebase hosting configuration
-├── postcss.config.js  # PostCSS configuration
-├── tailwind.config.js # Tailwind CSS configuration
-├── tsconfig.app.json  # TypeScript app configuration
-├── tsconfig.node.json # TypeScript Node configuration
-└── vite.config.ts     # Vite configuration
-docs/                   # Documentation
-├── CUSTOMIZATION.md   # Customization guide
-├── DEPLOYMENT.md      # Deployment guide
-└── DEVELOPMENT.md     # Development guide
-public/
-├── icons/             # Favicon and app icons
-└── sitemap.xml        # SEO sitemap
-src/
-├── components/          # React components
-│   ├── ui/             # Reusable UI components
-│   ├── sections/       # Page sections
-│   └── layout/         # Layout components
-├── lib/                # Utility functions and configurations
-├── types/              # TypeScript type definitions
-├── styles/             # Global styles and CSS
-└── assets/             # Static assets
-```
+Go to `http://localhost:5173/admin` and sign in with the Firebase user you created in step 5. From the admin panel you can edit everything:
 
-## 🚀 Build and Deploy
+- **Hero** — name, title, subtitle, background image
+- **About** — bio, location, education, interests
+- **Projects** — add, edit, remove projects with images and links
+- **Certificates** — add providers, courses, and certificate links
+- **Contact** — email, phone, social links, Formspree endpoint
+
+Changes save instantly to Firebase Firestore and update on the live site in real time. Uploaded images are pushed to your GitHub repo and served via CDN.
+
+## Build and Deploy
 
 ### Development
+
 ```bash
 npm run dev          # Start development server
 npm run build        # Build for production
 npm run preview      # Preview production build
+npm run type-check   # Type check with TypeScript
 ```
 
 ### Netlify Deployment
 
 #### Option 1: Git Integration (Recommended)
-1. Push your code to GitHub/GitLab/Bitbucket
-2. Connect your repository to Netlify
+
+1. Push your code to your GitHub fork.
+2. Connect your repository to Netlify.
 3. Set build command: `npm run build`
 4. Set publish directory: `dist`
-5. Deploy automatically on every push
+5. Add your environment variables (all `VITE_FIREBASE_*` and `VITE_GITHUB_*` values) under **Site settings > Environment variables**.
+6. Deploy automatically on every push.
 
 #### Option 2: Manual Deployment
-1. Build the project: `npm run build`
-2. Drag and drop the `dist` folder to Netlify
 
+```bash
+npm run build
+```
 
-Or deploy automatically by connecting your Git repository to Netlify.
+Drag and drop the `dist` folder to [Netlify Drop](https://app.netlify.com/drop).
 
-## 🎨 Customization
+## Security Notes
 
-This portfolio is designed to be easily customizable for your own use. See the [Customization Guide](docs/CUSTOMIZATION.md) for detailed instructions on:
+- All API keys and tokens are stored in `.env`, which is gitignored and never committed.
+- Firebase Authentication secures the admin panel — only users you create in Firebase can log in.
+- The GitHub token only needs `repo` scope for image uploads.
+- Never share your `.env` file or commit it to git.
 
-- **Personal Information**: Update name, bio, contact details
-- **Projects**: Add your own projects with images and descriptions
-- **Certificates**: Showcase your achievements and certifications
-- **Styling**: Customize colors, fonts, and layout
-- **Contact Form**: Set up your own contact form
-- **Deployment**: Deploy to your preferred hosting platform
+## Project Structure
 
-### Quick Start Customization
+```
+src/
+├── components/
+│   ├── admin/          # Admin panel (login, editor, image uploader)
+│   ├── layout/         # Navigation, Footer
+│   ├── sections/       # Hero, About, Projects, Certificates, Contact
+│   └── ui/            # Reusable UI components (Button, Logo)
+├── lib/                # Firebase, GitHub, SiteContext, utils
+├── data/               # Default fallback data
+└── types/              # TypeScript types
+```
 
-1. **Personal Info**: Edit `src/lib/constants.ts`
-2. **Projects**: Update `src/data/projects.ts`
-3. **Certificates**: Modify `src/data/certificates.ts`
-4. **About Section**: Edit `src/components/sections/About.tsx`
-5. **Hero Section**: Update `src/components/sections/Hero.tsx`
-6. **Contact Form**: Set up Formspree endpoint in `src/lib/constants.ts`
+## Customization
 
-### Contact Form Setup
+See the [Customization Guide](docs/CUSTOMIZATION.md) for details on editing content via the admin panel, changing the theme, and configuring the contact form.
 
-The portfolio includes a working contact form powered by Formspree:
-
-1. Create a free account at [Formspree.io](https://formspree.io)
-2. Create a new form and copy the endpoint URL
-3. Update `FORMSPREE_ENDPOINT` in `src/lib/constants.ts`
-4. Deploy and test your contact form
-
-See the [Customization Guide](docs/CUSTOMIZATION.md#-contact-form) for detailed setup instructions.
-
-## 📱 Browser Support
+## Browser Support
 
 - Chrome (latest)
 - Firefox (latest)
 - Safari (latest)
 - Edge (latest)
 
-## 🤝 Contributing
+## Contributing
 
 1. Fork the repository
 2. Create a feature branch (`git checkout -b feature/amazing-feature`)
@@ -142,20 +168,13 @@ See the [Customization Guide](docs/CUSTOMIZATION.md#-contact-form) for detailed 
 4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
 
-## 📄 License
+## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## 👤 Author
+## Author
 
 **Razin Rayees**
 - Website: [razinrayees.com](https://razinrayees.com)
 - LinkedIn: [@razinrayees](https://linkedin.com/in/razinrayees)
 - GitHub: [@razinrayees](https://github.com/razinrayees)
-
-## 🙏 Acknowledgments
-
-- [Tailwind CSS](https://tailwindcss.com) for the utility-first CSS framework
-- [Lucide](https://lucide.dev) for the beautiful icons
-- [Vite](https://vitejs.dev) for the fast build tool
-- [React](https://reactjs.org) for the UI library

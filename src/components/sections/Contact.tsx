@@ -1,10 +1,13 @@
 import React, { useState } from 'react';
 import { Mail, Linkedin } from 'lucide-react';
 import { Button } from '../ui/Button';
-import { FORMSPREE_ENDPOINT, SITE_CONFIG } from '../../lib/constants';
+import { useSite } from '../../lib/SiteContext';
 import type { ContactFormData } from '../../types';
 
 export function Contact() {
+  const { data } = useSite();
+  const { title, heading, highlights, email, linkedin, formspreeEndpoint } = data.contact;
+
   const [formData, setFormData] = useState<ContactFormData>({
     name: '',
     email: '',
@@ -13,12 +16,11 @@ export function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submissionStatus, setSubmissionStatus] = useState('');
 
+  const headingParts = heading.split(/(\{[0-9]+\})/);
+
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
-    setFormData({
-      ...formData,
-      [name]: value,
-    });
+    setFormData({ ...formData, [name]: value });
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -27,11 +29,9 @@ export function Contact() {
     setSubmissionStatus('Submitting...');
 
     try {
-      const response = await fetch(FORMSPREE_ENDPOINT, {
+      const response = await fetch(formspreeEndpoint, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
       });
 
@@ -49,15 +49,24 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="py-32 px-6 bg-black text-white">
+    <section id="contact" className="py-32 px-6 bg-white text-black">
       <div className="max-w-3xl mx-auto">
         <h2 className="font-['Be_Vietnam'] font-semibold text-[40px] leading-[100%] tracking-[-0.09em] mb-8">
-          CONTACT
+          {title}
         </h2>
         <p className="font-['Be_Vietnam'] font-normal text-[40px] leading-[109%] mb-16">
-          Interested in working together?
-          <br />
-          Let's connect via <span className="font-bold">email</span> or <span className="font-bold">LinkedIn</span>
+          {headingParts.map((part, j) => {
+            const match = part.match(/^\{([0-9]+)\}$/);
+            if (match) {
+              const idx = parseInt(match[1], 10);
+              return (
+                <span key={j} className="font-bold">
+                  {highlights[idx] ?? ''}
+                </span>
+              );
+            }
+            return part;
+          })}
         </p>
 
         <form onSubmit={handleSubmit} className="space-y-8">
@@ -69,7 +78,7 @@ export function Contact() {
               onChange={handleInputChange}
               placeholder="Name"
               required
-              className="w-full p-4 bg-neutral-800 focus:outline-none focus:ring-2 focus:ring-white"
+              className="w-full p-4 bg-neutral-100 text-black focus:outline-none focus:ring-2 focus:ring-black"
             />
             <input
               type="email"
@@ -78,7 +87,7 @@ export function Contact() {
               onChange={handleInputChange}
               placeholder="Email"
               required
-              className="w-full p-4 bg-neutral-800 focus:outline-none focus:ring-2 focus:ring-white"
+              className="w-full p-4 bg-neutral-100 text-black focus:outline-none focus:ring-2 focus:ring-black"
             />
           </div>
           <textarea
@@ -88,22 +97,19 @@ export function Contact() {
             placeholder="Message"
             rows={6}
             required
-            className="w-full p-4 bg-neutral-800 focus:outline-none focus:ring-2 focus:ring-white"
+            className="w-full p-4 bg-neutral-100 text-black focus:outline-none focus:ring-2 focus:ring-black"
           />
           <div className="flex justify-between items-center">
             <div className="flex gap-6">
-              <a 
-                href={SITE_CONFIG.author.linkedin} 
-                target="_blank" 
+              <a
+                href={linkedin}
+                target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn profile"
               >
                 <Linkedin size={24} />
               </a>
-              <a 
-                href={`mailto:${SITE_CONFIG.author.email}`}
-                aria-label="Send email"
-              >
+              <a href={`mailto:${email}`} aria-label="Send email">
                 <Mail size={24} />
               </a>
             </div>
@@ -111,7 +117,7 @@ export function Contact() {
               type="submit"
               disabled={isSubmitting}
               variant="primary"
-              className="bg-cyan-500 hover:bg-cyan-600 focus:ring-cyan-500"
+              className="bg-black hover:bg-neutral-800 focus:ring-black text-white"
             >
               {isSubmitting ? 'Sending...' : 'SEND'}
             </Button>

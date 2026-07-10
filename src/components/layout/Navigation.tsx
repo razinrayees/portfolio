@@ -2,26 +2,27 @@ import React, { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { Logo } from '../ui/Logo';
 import { scrollToSection } from '../../lib/utils';
+import { useSite } from '../../lib/SiteContext';
 
 export function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const path = window.location.pathname;
-  
-  // Different navigation items based on current page
-  const navigationItems = path === '/mail' 
+  const { data } = useSite();
+
+  const navigationItems = path === '/mail'
     ? [
         { label: 'Home', href: '#' },
         { label: 'About', href: '#about' },
         { label: 'Features', href: '#features' },
         { label: 'Process', href: '#process' },
-        { label: 'Contact', href: '#contact' }
+        { label: 'Contact', href: '#contact' },
       ]
     : [
         { label: 'Home', href: '#' },
         { label: 'About', href: '#about' },
         { label: 'Projects', href: '#projects' },
         { label: 'Certificates', href: '#certificates' },
-        { label: 'Contact', href: '#contact' }
+        { label: 'Contact', href: '#contact' },
       ];
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -36,7 +37,7 @@ export function Navigation() {
   return (
     <nav className="fixed w-full top-0 bg-white z-50 px-6 py-4">
       <div className="max-w-7xl mx-auto flex justify-between items-center">
-        <button 
+        <button
           onClick={() => setIsMenuOpen(!isMenuOpen)}
           aria-label="Toggle menu"
         >
@@ -48,10 +49,10 @@ export function Navigation() {
             <div className="max-w-7xl mx-auto px-6">
               <div className="flex flex-col space-y-4">
                 {navigationItems.map((item) => (
-                  <a 
+                  <a
                     key={item.href}
-                    href={item.href} 
-                    onClick={handleClick} 
+                    href={item.href}
+                    onClick={handleClick}
                     className="hover:text-gray-600"
                   >
                     {item.label}
@@ -64,8 +65,8 @@ export function Navigation() {
 
         <Logo />
 
-        <a 
-          href="#contact" 
+        <a
+          href="#contact"
           onClick={handleClick}
           className="px-6 py-2 bg-black text-white hover:bg-black/90 transition-colors"
         >
