@@ -1,97 +1,90 @@
 import React from 'react';
-import { Logo } from '../ui/Logo';
-import { Mail, Github, Linkedin } from 'lucide-react';
 import { scrollToSection } from '../../lib/utils';
 import { useSite } from '../../lib/SiteContext';
 
 export function Footer() {
-  const path = window.location.pathname;
   const { data } = useSite();
   const { email, linkedin, github } = data.contact;
 
-  const showSections = path !== '/mail';
-
   const navigationItems = [
     { label: 'Home', href: '#' },
-    { label: 'About', href: '#about' },
-    { label: 'Features', href: '#features' },
-    { label: 'Process', href: '#process' },
-    { label: 'Contact', href: '#contact' },
+    { label: 'About Me', href: '#about' },
+    { label: 'Projects', href: '#projects' },
+    { label: 'Contact Me', href: '#contact' },
+  ];
+
+  const connectItems = [
+    { label: 'Email', href: `mailto:${email}` },
+    { label: 'GitHub', href: github, external: true },
+    { label: 'LinkedIn', href: linkedin, external: true },
   ];
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
     const href = e.currentTarget.getAttribute('href');
-    if (href) {
+    if (href && href.startsWith('#')) {
+      e.preventDefault();
       scrollToSection(href);
     }
   };
 
   return (
-    <footer className="py-32 px-6 bg-black text-white">
-      <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col items-center text-center mb-16">
-          <p className="text-3xl mb-8">
-            {path === '/mail' ? "Let's connect" : 'Ready to get professional?'}
+    <footer className="bg-black text-white px-8 py-20">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-16 items-start">
+
+        {/* Left: Let's connect + logo */}
+        <div className="flex flex-col gap-6">
+          <p className="font-['Be_Vietnam'] font-normal text-[32px] leading-[110%]">
+            Let's connect
           </p>
-          <Logo />
+          <a
+            href="#"
+            onClick={handleClick}
+            className="font-['Be_Vietnam'] font-semibold text-[64px] leading-[100%] tracking-[-0.04em]"
+          >
+            {data.hero.logoText || 'rr.'}
+          </a>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-16 text-lg">
-          {showSections && (
-            <div>
-              <h3 className="font-['Be_Vietnam'] font-semibold text-[14px] leading-[79%] tracking-[0.165em] text-neutral-500 mb-8">
-                SECTIONS
-              </h3>
-              <ul className="space-y-4">
-                {navigationItems.map((item) => (
-                  <li key={item.href}>
-                    <a
-                      href={item.href}
-                      onClick={handleClick}
-                      className="font-['Be_Vietnam'] font-semibold text-[24px] leading-[100%] tracking-[-0.09em] hover:text-neutral-400"
-                    >
-                      {item.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-
-          <div className={showSections ? '' : 'md:col-span-2'}>
-            <h3 className="font-['Be_Vietnam'] font-semibold text-[14px] leading-[79%] tracking-[0.165em] text-neutral-500 mb-8">
-              CONNECT WITH ME
-            </h3>
-            <div className="flex gap-6">
-              <a
-                href={`mailto:${email}`}
-                className="hover:text-neutral-400"
-                aria-label="Send email"
-              >
-                <Mail size={24} />
-              </a>
-              <a
-                href={github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-neutral-400"
-                aria-label="GitHub profile"
-              >
-                <Github size={24} />
-              </a>
-              <a
-                href={linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-neutral-400"
-                aria-label="LinkedIn profile"
-              >
-                <Linkedin size={24} />
-              </a>
-            </div>
-          </div>
+        {/* Middle: Sections */}
+        <div>
+          <h3 className="font-['Be_Vietnam'] font-semibold text-[13px] tracking-[0.18em] text-neutral-500 mb-8 uppercase">
+            Sections
+          </h3>
+          <ul className="space-y-5">
+            {navigationItems.map((item) => (
+              <li key={item.href}>
+                <a
+                  href={item.href}
+                  onClick={handleClick}
+                  className="font-['Be_Vietnam'] font-semibold text-[28px] leading-[100%] tracking-[-0.04em] hover:text-neutral-400 transition-colors"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
+
+        {/* Right: Connect with me */}
+        <div>
+          <h3 className="font-['Be_Vietnam'] font-semibold text-[13px] tracking-[0.18em] text-neutral-500 mb-8 uppercase">
+            Connect With Me
+          </h3>
+          <ul className="space-y-5">
+            {connectItems.map((item) => (
+              <li key={item.label}>
+                <a
+                  href={item.href}
+                  {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  className="font-['Be_Vietnam'] font-semibold text-[28px] leading-[100%] tracking-[-0.04em] hover:text-neutral-400 transition-colors"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
       </div>
     </footer>
   );

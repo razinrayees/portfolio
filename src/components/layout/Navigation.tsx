@@ -6,24 +6,15 @@ import { useSite } from '../../lib/SiteContext';
 
 export function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const path = window.location.pathname;
   const { data } = useSite();
 
-  const navigationItems = path === '/mail'
-    ? [
-        { label: 'Home', href: '#' },
-        { label: 'About', href: '#about' },
-        { label: 'Features', href: '#features' },
-        { label: 'Process', href: '#process' },
-        { label: 'Contact', href: '#contact' },
-      ]
-    : [
-        { label: 'Home', href: '#' },
-        { label: 'About', href: '#about' },
-        { label: 'Projects', href: '#projects' },
-        { label: 'Certificates', href: '#certificates' },
-        { label: 'Contact', href: '#contact' },
-      ];
+  const navigationItems = [
+    { label: 'Home', href: '#' },
+    { label: 'About', href: '#about' },
+    { label: 'Projects', href: '#projects' },
+    { label: 'Certificates', href: '#certificates' },
+    { label: 'Contact', href: '#contact' },
+  ];
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
@@ -70,7 +61,7 @@ export function Navigation() {
           onClick={handleClick}
           className="px-6 py-2 bg-black text-white hover:bg-black/90 transition-colors"
         >
-          {path === '/mail' ? 'GET QUOTE' : 'CONTACT'}
+          CONTACT
         </a>
       </div>
     </nav>
