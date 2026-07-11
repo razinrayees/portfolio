@@ -227,7 +227,6 @@ export async function loadSiteData(): Promise<SiteData> {
     if (snap.exists()) {
       return deepMerge(DEFAULT_SITE_DATA, snap.data() as Partial<SiteData>);
     }
-    await setDoc(doc(db, SITE_DOC), DEFAULT_SITE_DATA);
     return DEFAULT_SITE_DATA;
   } catch (e) {
     console.error('loadSiteData error', e);
