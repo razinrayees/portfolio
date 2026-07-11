@@ -1,11 +1,10 @@
 import React from 'react';
 import { SiteProvider } from './lib/SiteContext';
 import PortfolioApp from './PortfolioApp';
-import ServiceApp from './ServiceApp';
 import AdminApp from './components/admin/AdminApp';
 import { NotFound } from './components/sections/NotFound';
 
-const KNOWN_PATHS = ['/', '/admin', '/mail'];
+const KNOWN_PATHS = ['/', '/admin'];
 
 function App() {
   const path = window.location.pathname;
@@ -14,14 +13,6 @@ function App() {
     return (
       <SiteProvider>
         <AdminApp />
-      </SiteProvider>
-    );
-  }
-
-  if (path === '/mail') {
-    return (
-      <SiteProvider>
-        <ServiceApp />
       </SiteProvider>
     );
   }

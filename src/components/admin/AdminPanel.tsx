@@ -4,7 +4,7 @@ import { SiteData } from '../../lib/firebase';
 import { Field, TextArea, Card, Button, SectionHeader } from './AdminUI';
 import { ImageUploader } from './ImageUploader';
 
-type Tab = 'hero' | 'about' | 'quote' | 'projects' | 'certificates' | 'contact' | 'service';
+type Tab = 'hero' | 'about' | 'quote' | 'projects' | 'certificates' | 'contact';
 
 export function AdminPanel({ onLogout }: { onLogout: () => Promise<void> }) {
   const { data, update } = useSite();
@@ -24,7 +24,6 @@ export function AdminPanel({ onLogout }: { onLogout: () => Promise<void> }) {
     { id: 'projects', label: 'Projects' },
     { id: 'certificates', label: 'Certificates' },
     { id: 'contact', label: 'Contact' },
-    { id: 'service', label: 'Service Page' },
   ];
 
   return (
@@ -67,7 +66,6 @@ export function AdminPanel({ onLogout }: { onLogout: () => Promise<void> }) {
           {tab === 'projects' && <ProjectsEditor data={data} onSave={save} />}
           {tab === 'certificates' && <CertificatesEditor data={data} onSave={save} />}
           {tab === 'contact' && <ContactEditor data={data} onSave={save} />}
-          {tab === 'service' && <ServiceEditor data={data} onSave={save} />}
         </main>
       </div>
     </div>
@@ -427,152 +425,3 @@ function ContactEditor({ data, onSave }: EditorProps) {
   );
 }
 
-/* ---------- SERVICE PAGE ---------- */
-function ServiceEditor({ data, onSave }: EditorProps) {
-  const [d, setD] = useState(data);
-  const s = d.service;
-  const setS = (path: string, v: any) => {
-    const newData = { ...d };
-    let cur: any = newData.service;
-    const keys = path.split('.');
-    for (let i = 0; i < keys.length - 1; i++) {
-      cur[keys[i]] = { ...cur[keys[i]] };
-      cur = cur[keys[i]];
-    }
-    cur[keys[keys.length - 1]] = v;
-    setD(newData);
-  };
-
-  return (
-    <div className="space-y-6">
-      <SectionHeader title="Service Page (/mail)" desc="Content for the professional email service page" />
-
-      <Card title="Hero">
-        <Field label="Title (use \n for line break)" value={s.hero.title} onChange={(v) => setS('hero.title', v)} />
-        <TextArea label="Subtitle (use {0} for accent text)" value={s.hero.subtitle} onChange={(v) => setS('hero.subtitle', v)} />
-        <Field label="Accent Text" value={s.hero.accentText} onChange={(v) => setS('hero.accentText', v)} />
-        <Field label="Button Text" value={s.hero.ctaText} onChange={(v) => setS('hero.ctaText', v)} />
-      </Card>
-
-      <Card title="About">
-        <Field label="Title" value={s.about.title} onChange={(v) => setS('about.title', v)} />
-        {s.about.paragraphs.map((p, i) => (
-          <div key={i} className="space-y-2 border border-neutral-700 rounded p-3 bg-neutral-800/50">
-            <TextArea label={`Paragraph ${i + 1} (use {0}, {1}...)`} value={p.text} onChange={(v) => {
-              const paragraphs = [...s.about.paragraphs];
-              paragraphs[i] = { ...paragraphs[i], text: v };
-              setS('about.paragraphs', paragraphs);
-            }} />
-            <div className="space-y-1">
-              {p.highlights.map((h, j) => (
-                <input
-                  key={j}
-                  value={h}
-                  onChange={(e) => {
-                    const paragraphs = [...s.about.paragraphs];
-                    const highlights = [...paragraphs[i].highlights];
-                    highlights[j] = e.target.value;
-                    paragraphs[i] = { ...paragraphs[i], highlights };
-                    setS('about.paragraphs', paragraphs);
-                  }}
-                  className="w-full p-2 bg-neutral-800 text-white rounded border border-neutral-700 text-sm"
-                  placeholder={`{${j}}`}
-                />
-              ))}
-            </div>
-          </div>
-        ))}
-      </Card>
-
-      <Card title="Features">
-        <Field label="Title" value={s.features.title} onChange={(v) => setS('features.title', v)} />
-        {s.features.items.map((f, i) => (
-          <div key={i} className="border border-neutral-700 rounded p-3 bg-neutral-800/50 space-y-2">
-            <Field label={`Feature ${i + 1} Title`} value={f.title} onChange={(v) => {
-              const items = [...s.features.items];
-              items[i] = { ...items[i], title: v };
-              setS('features.items', items);
-            }} />
-            <TextArea label="Description" value={f.description} onChange={(v) => {
-              const items = [...s.features.items];
-              items[i] = { ...items[i], description: v };
-              setS('features.items', items);
-            }} />
-            <button onClick={() => setS('features.items', s.features.items.filter((_, idx) => idx !== i))} className="text-red-400 text-sm">Remove</button>
-          </div>
-        ))}
-        <button onClick={() => setS('features.items', [...s.features.items, { title: '', description: '' }])} className="text-cyan-400 text-sm">+ Add Feature</button>
-      </Card>
-
-      <Card title="Process">
-        <Field label="Title" value={s.process.title} onChange={(v) => setS('process.title', v)} />
-        {s.process.steps.map((step, i) => (
-          <div key={i} className="border border-neutral-700 rounded p-3 bg-neutral-800/50 space-y-2">
-            <Field label="Step Number" value={step.step} onChange={(v) => {
-              const steps = [...s.process.steps];
-              steps[i] = { ...steps[i], step: v };
-              setS('process.steps', steps);
-            }} />
-            <Field label="Title" value={step.title} onChange={(v) => {
-              const steps = [...s.process.steps];
-              steps[i] = { ...steps[i], title: v };
-              setS('process.steps', steps);
-            }} />
-            <TextArea label="Description" value={step.description} onChange={(v) => {
-              const steps = [...s.process.steps];
-              steps[i] = { ...steps[i], description: v };
-              setS('process.steps', steps);
-            }} />
-            <button onClick={() => setS('process.steps', s.process.steps.filter((_, idx) => idx !== i))} className="text-red-400 text-sm">Remove</button>
-          </div>
-        ))}
-        <button onClick={() => setS('process.steps', [...s.process.steps, { step: '', title: '', description: '' }])} className="text-cyan-400 text-sm">+ Add Step</button>
-      </Card>
-
-      <Card title="Why Section">
-        <Field label="Title" value={s.why.title} onChange={(v) => setS('why.title', v)} />
-        {s.why.benefits.map((b, i) => (
-          <div key={i} className="border border-neutral-700 rounded p-3 bg-neutral-800/50 space-y-2">
-            <Field label={`Benefit ${i + 1} Title`} value={b.title} onChange={(v) => {
-              const benefits = [...s.why.benefits];
-              benefits[i] = { ...benefits[i], title: v };
-              setS('why.benefits', benefits);
-            }} />
-            <TextArea label="Description" value={b.description} onChange={(v) => {
-              const benefits = [...s.why.benefits];
-              benefits[i] = { ...benefits[i], description: v };
-              setS('why.benefits', benefits);
-            }} />
-            <button onClick={() => setS('why.benefits', s.why.benefits.filter((_, idx) => idx !== i))} className="text-red-400 text-sm">Remove</button>
-          </div>
-        ))}
-        <button onClick={() => setS('why.benefits', [...s.why.benefits, { title: '', description: '' }])} className="text-cyan-400 text-sm">+ Add Benefit</button>
-      </Card>
-
-      <Card title="Contact Section">
-        <Field label="Title" value={s.contact.title} onChange={(v) => setS('contact.title', v)} />
-        <TextArea label="Heading (use {0}, {1} for highlights)" value={s.contact.heading} onChange={(v) => setS('contact.heading', v)} />
-        <div className="space-y-2">
-          <label className="text-sm font-semibold text-neutral-300">Highlights</label>
-          {s.contact.highlights.map((h, j) => (
-            <div key={j} className="flex gap-2">
-              <input
-                value={h}
-                onChange={(e) => {
-                  const highlights = [...s.contact.highlights];
-                  highlights[j] = e.target.value;
-                  setS('contact.highlights', highlights);
-                }}
-                className="flex-1 p-2 bg-neutral-800 text-white rounded border border-neutral-700 text-sm"
-              />
-              <button onClick={() => setS('contact.highlights', s.contact.highlights.filter((_, idx) => idx !== j))} className="px-2 text-red-400">✕</button>
-            </div>
-          ))}
-          <button onClick={() => setS('contact.highlights', [...s.contact.highlights, ''])} className="text-cyan-400 text-sm">+ Add Highlight</button>
-        </div>
-      </Card>
-
-      <Button onClick={() => onSave(d)}>Save Changes</Button>
-    </div>
-  );
-}

@@ -5,17 +5,14 @@ import { scrollToSection } from '../../lib/utils';
 import { useSite } from '../../lib/SiteContext';
 
 export function Footer() {
-  const path = window.location.pathname;
   const { data } = useSite();
   const { email, linkedin, github } = data.contact;
-
-  const showSections = path !== '/mail';
 
   const navigationItems = [
     { label: 'Home', href: '#' },
     { label: 'About', href: '#about' },
-    { label: 'Features', href: '#features' },
-    { label: 'Process', href: '#process' },
+    { label: 'Projects', href: '#projects' },
+    { label: 'Certificates', href: '#certificates' },
     { label: 'Contact', href: '#contact' },
   ];
 
@@ -32,34 +29,32 @@ export function Footer() {
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col items-center text-center mb-16">
           <p className="text-3xl mb-8">
-            {path === '/mail' ? "Let's connect" : 'Ready to get professional?'}
+            Let's connect
           </p>
           <Logo />
         </div>
 
         <div className="grid md:grid-cols-2 gap-16 text-lg">
-          {showSections && (
-            <div>
-              <h3 className="font-['Be_Vietnam'] font-semibold text-[14px] leading-[79%] tracking-[0.165em] text-neutral-500 mb-8">
-                SECTIONS
-              </h3>
-              <ul className="space-y-4">
-                {navigationItems.map((item) => (
-                  <li key={item.href}>
-                    <a
-                      href={item.href}
-                      onClick={handleClick}
-                      className="font-['Be_Vietnam'] font-semibold text-[24px] leading-[100%] tracking-[-0.09em] hover:text-neutral-400"
-                    >
-                      {item.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
+          <div>
+            <h3 className="font-['Be_Vietnam'] font-semibold text-[14px] leading-[79%] tracking-[0.165em] text-neutral-500 mb-8">
+              SECTIONS
+            </h3>
+            <ul className="space-y-4">
+              {navigationItems.map((item) => (
+                <li key={item.href}>
+                  <a
+                    href={item.href}
+                    onClick={handleClick}
+                    className="font-['Be_Vietnam'] font-semibold text-[24px] leading-[100%] tracking-[-0.09em] hover:text-neutral-400"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-          <div className={showSections ? '' : 'md:col-span-2'}>
+          <div>
             <h3 className="font-['Be_Vietnam'] font-semibold text-[14px] leading-[79%] tracking-[0.165em] text-neutral-500 mb-8">
               CONNECT WITH ME
             </h3>

@@ -79,35 +79,6 @@ export type SiteData = {
     github: string;
     formspreeEndpoint: string;
   };
-  service: {
-    hero: {
-      title: string;
-      subtitle: string;
-      ctaText: string;
-      accentText: string;
-    };
-    about: {
-      title: string;
-      paragraphs: { text: string; highlights: string[] }[];
-    };
-    features: {
-      title: string;
-      items: { title: string; description: string }[];
-    };
-    process: {
-      title: string;
-      steps: { step: string; title: string; description: string }[];
-    };
-    why: {
-      title: string;
-      benefits: { title: string; description: string }[];
-    };
-    contact: {
-      title: string;
-      heading: string;
-      highlights: string[];
-    };
-  };
 };
 
 export const DEFAULT_SITE_DATA: SiteData = {
@@ -233,63 +204,6 @@ export const DEFAULT_SITE_DATA: SiteData = {
     linkedin: 'https://linkedin.com/in/razinrayees',
     github: 'https://github.com/razinrayees',
     formspreeEndpoint: import.meta.env.VITE_FORMSPREE_ENDPOINT || '',
-  },
-  service: {
-    hero: {
-      title: 'PROFESSIONAL\nEMAIL SETUP',
-      subtitle: 'GET YOUR CUSTOM DOMAIN EMAIL LIKE {0} INSTEAD OF GMAIL',
-      ctaText: 'GET STARTED',
-      accentText: 'YOU@YOURDOMAIN.COM',
-    },
-    about: {
-      title: 'WHY PROFESSIONAL EMAIL MATTERS',
-      paragraphs: [
-        {
-          text: 'Your email address is often the {0} you make with clients and partners. A professional domain email builds {1}.',
-          highlights: ['first impression', 'trust and credibility'],
-        },
-        {
-          text: 'Instead of {0}, imagine having {1} - it instantly makes you look more {2}.',
-          highlights: ['yourname@gmail.com', 'hello@yourbusiness.com', 'professional and established'],
-        },
-        {
-          text: 'I help {0}, {1}, and {2} set up custom domain emails using {3} - a reliable, secure platform. One-time setup, no recurring fees, {4}',
-          highlights: ['startups', 'small businesses', 'professionals', 'Zoho Mail', 'just ₹199'],
-        },
-      ],
-    },
-    features: {
-      title: 'WHAT YOU GET',
-      items: [
-        { title: 'Custom Domain Email', description: 'Get professional email addresses with your own domain name' },
-        { title: 'Secure & Reliable', description: 'Enterprise-grade security with 99.9% uptime guarantee' },
-        { title: 'Multiple Users', description: 'Set up email accounts for your entire team' },
-        { title: 'Quick Setup', description: 'Get your professional email running within 24 hours' },
-        { title: 'Works Everywhere', description: 'Access your email from any device, anywhere' },
-        { title: 'Full Support', description: 'Complete setup and ongoing support included' },
-      ],
-    },
-    process: {
-      title: 'HOW IT WORKS',
-      steps: [
-        { step: '01', title: 'Contact Me', description: 'Tell me about your domain and email requirements' },
-        { step: '02', title: 'Setup Process', description: 'I handle all the technical configuration and DNS setup' },
-        { step: '03', title: 'Ready to Use', description: 'Your professional email is ready with full instructions' },
-      ],
-    },
-    why: {
-      title: 'Why Choose Professional Email?',
-      benefits: [
-        { title: 'Build Trust & Credibility', description: 'Professional email addresses make your business look established and trustworthy to clients and partners.' },
-        { title: 'Enhanced Security', description: 'Zoho Mail provides enterprise-grade security with advanced spam protection and encryption.' },
-        { title: 'Better Organization', description: 'Separate business and personal communications with dedicated professional email addresses.' },
-      ],
-    },
-    contact: {
-      title: 'GET STARTED',
-      heading: 'Ready to upgrade from {0}?\nLet\'s set up your {1}',
-      highlights: ['@gmail.com', 'professional email'],
-    },
   },
 };
 
