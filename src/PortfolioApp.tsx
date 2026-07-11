@@ -6,8 +6,16 @@ import { Projects } from './components/sections/Projects';
 import { Certificates } from './components/sections/Certificates';
 import { Contact } from './components/sections/Contact';
 import { Footer } from './components/layout/Footer';
+import { LoadingScreen } from './components/ui/LoadingScreen';
+import { useSite } from './lib/SiteContext';
 
 function PortfolioApp() {
+  const { data, loading } = useSite();
+
+  if (loading || !data) {
+    return <LoadingScreen />;
+  }
+
   return (
     <div className="min-h-screen bg-white">
       <Navigation />

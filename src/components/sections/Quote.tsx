@@ -3,6 +3,7 @@ import { useSite } from '../../lib/SiteContext';
 
 export function Quote() {
   const { data } = useSite();
+  if (!data) return null;
   const { text, highlights, ctaText, ctaLink } = data.quote;
 
   const parts = text.split(/(\{[0-9]+\})/);

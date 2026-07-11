@@ -1,20 +1,20 @@
 import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
-import { SiteData, DEFAULT_SITE_DATA, loadSiteData, saveSiteData, subscribeSiteData } from './firebase';
+import { SiteData, loadSiteData, saveSiteData, subscribeSiteData } from './firebase';
 
 interface SiteContextValue {
-  data: SiteData;
+  data: SiteData | null;
   loading: boolean;
   update: (newData: SiteData) => Promise<void>;
 }
 
 const SiteContext = createContext<SiteContextValue>({
-  data: DEFAULT_SITE_DATA,
+  data: null,
   loading: true,
   update: async () => {},
 });
 
 export function SiteProvider({ children }: { children: ReactNode }) {
-  const [data, setData] = useState<SiteData>(DEFAULT_SITE_DATA);
+  const [data, setData] = useState<SiteData | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {

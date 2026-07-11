@@ -4,6 +4,7 @@ import { useSite } from '../../lib/SiteContext';
 
 export function Projects() {
   const { data } = useSite();
+  if (!data) return null;
   const { title, githubUrl, items } = data.projects;
 
   return (

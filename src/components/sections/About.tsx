@@ -3,6 +3,7 @@ import { useSite } from '../../lib/SiteContext';
 
 export function About() {
   const { data } = useSite();
+  if (!data) return null;
   const { title, paragraphs } = data.about;
 
   return (

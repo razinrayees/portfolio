@@ -6,6 +6,7 @@ import { useSite } from '../../lib/SiteContext';
 
 export function Hero() {
   const { data } = useSite();
+  if (!data) return null;
   const { nameLines, tagline, ctaText } = data.hero;
 
   const handleAboutClick = () => {

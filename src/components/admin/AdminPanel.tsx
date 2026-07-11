@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { LoadingScreen } from '../ui/LoadingScreen';
 import { useSite } from '../../lib/SiteContext';
 import { SiteData } from '../../lib/firebase';
 import { Field, TextArea, Card, Button, SectionHeader } from './AdminUI';
@@ -10,6 +11,10 @@ export function AdminPanel({ onLogout }: { onLogout: () => Promise<void> }) {
   const { data, update } = useSite();
   const [tab, setTab] = useState<Tab>('hero');
   const [saved, setSaved] = useState(false);
+
+  if (!data) {
+    return <LoadingScreen />;
+  }
 
   const save = async (newData: SiteData) => {
     await update(newData);

@@ -6,6 +6,7 @@ import type { ContactFormData } from '../../types';
 
 export function Contact() {
   const { data } = useSite();
+  if (!data) return null;
   const { title, heading, highlights, email, linkedin, formspreeEndpoint } = data.contact;
 
   const [formData, setFormData] = useState<ContactFormData>({

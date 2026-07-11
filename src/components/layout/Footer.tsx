@@ -4,6 +4,7 @@ import { useSite } from '../../lib/SiteContext';
 
 export function Footer() {
   const { data } = useSite();
+  if (!data) return null;
   const { email, linkedin, github } = data.contact;
 
   const navigationItems = [

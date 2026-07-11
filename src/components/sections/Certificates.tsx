@@ -4,6 +4,7 @@ import { useSite } from '../../lib/SiteContext';
 
 export function Certificates() {
   const { data } = useSite();
+  if (!data) return null;
   const { providers } = data.certificates;
   const [active, setActive] = useState<number | null>(null);
 
