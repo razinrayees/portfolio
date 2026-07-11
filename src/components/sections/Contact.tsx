@@ -54,7 +54,7 @@ export function Contact() {
         <h2 className="font-['Be_Vietnam'] font-semibold text-[40px] leading-[100%] tracking-[-0.09em] mb-8">
           {title}
         </h2>
-        <p className="font-['Be_Vietnam'] font-normal text-[40px] leading-[109%] mb-16">
+        <p className="font-['Be_Vietnam'] font-normal text-[24px] md:text-[40px] leading-[120%] md:leading-[109%] mb-16">
           {headingParts.map((part, j) => {
             const match = part.match(/^\{([0-9]+)\}$/);
             if (match) {
